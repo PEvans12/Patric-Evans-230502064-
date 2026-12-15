@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alicia Pay – Simulated Fintech</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ================= LANDING ================= -->
+<div id="landing" class="hidden">
+  <header class="l-nav">
+    <div class="l-wrap l-nav-in">
+      <a class="logo" href="#top"><span class="logo-mark">A</span> Alicia Pay</a>
+      <nav class="l-links" aria-label="Sections">
+        <a href="#features">Features</a><a href="#how">How it works</a><a href="#faq">FAQ</a>
+      </nav>
+      <div class="l-cta">
+        <button class="l-btn l-ghost" data-auth="signin">Sign in</button>
+        <button class="l-btn l-solid" data-auth="signup">Get started</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="l-hero" id="top">
+    <div class="l-wrap l-hero-in">
+      <div class="l-hero-copy">
+        <span class="l-pill">100% simulated · zero risk</span>
+        <h1>Send money with just a <em>10-digit code.</em></h1>
+        <p>Alicia Pay is a practice fintech. Open an account in seconds, get pretend funds, and send them to friends instantly. Nothing is real, so you can explore freely.</p>
+        <div class="l-hero-btns">
+          <button class="l-btn l-solid l-lg" data-auth="signup">Create free account</button>
+          <a class="l-btn l-ghost l-lg" href="#how">See how it works</a>
+        </div>
+        <ul class="l-ticks"><li>₦50,000 simulated welcome balance</li><li>No real money, no card details</li></ul>
+      </div>
+      <div class="l-phone-wrap" aria-hidden="true">
+        <div class="l-phone">
+          <div class="l-ph-top"><div class="l-ph-av">A</div><div><small>Welcome back</small><b>Alicia Johnson</b></div></div>
+          <div class="l-ph-bal"><small>Available balance</small><b>₦48,250.00</b><div class="l-ph-code">Account code <strong>2048773190</strong></div></div>
+          <div class="l-ph-acts"><span><i><span data-icon="arrow-up-right"></span></i>Transfer</span><span><i><span data-icon="plus"></span></i>Add</span><span><i><span data-icon="arrow-down-left"></span></i>Receive</span><span><i><span data-icon="list"></span></i>History</span></div>
+          <div class="l-ph-list">
+            <div><span class="o"><span data-icon="arrow-up-right"></span></span><b>To Daniel Okoye</b><em>−₦1,750.00</em></div>
+            <div><span class="i"><span data-icon="arrow-down-left"></span></span><b>From Grace A.</b><em class="g">+₦5,000.00</em></div>
+          </div>
+        </div>
+        <div class="l-float l-f1"><span data-icon="check"></span> Transfer successful</div>
+        <div class="l-float l-f2">SIMULATED</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="l-sec" id="features">
+    <div class="l-wrap">
+      <h2>Everything a real money app has. Minus the risk.</h2>
+      <p class="l-lead">Built to feel like the apps you know, so you can learn how digital payments work.</p>
+      <div class="l-grid">
+        <article><i><span data-icon="hash"></span></i><h3>10-digit account codes</h3><p>Every user gets a unique code. Share it to receive money, enter someone else’s to send.</p></article>
+        <article><i><span data-icon="zap"></span></i><h3>Instant transfers</h3><p>Funds move the second you confirm. No fees, no waiting, no failed payments.</p></article>
+        <article><i><span data-icon="lock"></span></i><h3>PIN-protected</h3><p>Sign in with a one-time email code and approve every transfer with your 4-digit PIN.</p></article>
+        <article><i><span data-icon="receipt"></span></i><h3>Watermarked receipts</h3><p>Download a receipt for every transaction. Each one is stamped SIMULATED so it can’t pass as real.</p></article>
+        <article><i><span data-icon="eye"></span></i><h3>Balance privacy</h3><p>Hide your balance with one tap and review your full transaction history anytime.</p></article>
+        <article><i><span data-icon="flask"></span></i><h3>Safe to experiment</h3><p>Top up with pretend money, make mistakes, reset everything whenever you like.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="l-sec l-alt" id="how">
+    <div class="l-wrap">
+      <h2>Up and running in three steps</h2>
+      <div class="l-steps">
+        <div><b>1</b><h3>Sign in with email</h3><p>Enter your email and the 6-digit code we send. No password to remember.</p></div>
+        <div><b>2</b><h3>Get your account code</h3><p>Choose a PIN and receive your own 10-digit code plus ₦50,000.00 of simulated funds.</p></div>
+        <div><b>3</b><h3>Send and receive</h3><p>Enter a code, confirm with your PIN, and grab a watermarked receipt.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="l-sec" id="faq">
+    <div class="l-wrap l-narrow">
+      <h2>Questions</h2>
+      <details><summary>Is this a real bank or wallet?</summary><p>No. Alicia Pay is a school-project simulation. No real money is stored, moved or ever requested.</p></details>
+      <details><summary>Can I send money to people on other devices?</summary><p>Yes. Accounts are stored on the server, so anyone with an Alicia Pay account can receive your transfer on any device, just share your 10-digit code.</p></details>
+      <details><summary>Why do receipts say SIMULATED?</summary><p>So they can never be used to mislead anyone. The watermark and warning banner are drawn into every receipt image.</p></details>
+      <details><summary>What if I forget my PIN?</summary><p>Transfers lock for 15 minutes after three wrong PIN attempts. It’s only pretend money, so you can always create a new account with another email.</p></details>
+    </div>
+  </section>
+
+  <section class="l-final">
+    <div class="l-wrap">
+      <h2>Ready to move some pretend money?</h2>
+      <button class="l-btn l-lg l-white" data-auth="signup">Get started free</button>
+    </div>
+  </section>
+
+  <footer class="l-foot">
+    <div class="l-wrap">
+      <span>© Alicia Pay · School project. All funds, balances and receipts are simulated. Not a real financial service.</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ================= AUTH ================= -->
+<main class="layout hidden" id="auth">
+  <section class="brand">
+    <button class="logo logo-btn" type="button" id="toLanding" aria-label="Back to home"><span class="logo-mark">A</span> Alicia Pay</button>
+    <div class="brand-copy">
+      <h1>Send money with just a 10-digit code.</h1>
+      <p>A fully simulated fintech playground. Every naira here is pretend, so you can send, receive and explore with zero risk.</p>
+    </div>
+    <div class="card" aria-hidden="true">
+      <div class="card-top"><span class="chip"></span><span>Alicia Pay</span></div>
+      <div class="card-number">2048 &nbsp;7731 &nbsp;90</div>
+      <div class="card-bottom"><span>SIMULATED FUNDS ONLY</span></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="box">
+      <!-- email -->
+      <form id="emailStep" class="step active" novalidate>
+        <h2>Sign in</h2>
+        <p class="sub">Enter your email and we’ll send you a 6-digit code. New here? We’ll create your account.</p>
+        <label for="email">Email address</label>
+        <input class="field" id="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+        <p class="error" id="emailError" role="alert"></p>
+        <button class="btn" type="submit" id="sendBtn">Send code</button>
+      </form>
+
+      <!-- otp -->
+      <form id="otpStep" class="step" novalidate>
+        <h2>Enter your code</h2>
+        <p class="sub">We sent a 6-digit code to <strong id="sentTo"></strong>.</p>
+        <div class="otp" id="otpBoxes">
+          <input inputmode="numeric" maxlength="1" aria-label="Digit 1">
+          <input inputmode="numeric" maxlength="1" aria-label="Digit 2">
+          <input inputmode="numeric" maxlength="1" aria-label="Digit 3">
+          <input inputmode="numeric" maxlength="1" aria-label="Digit 4">
+          <input inputmode="numeric" maxlength="1" aria-label="Digit 5">
+          <input inputmode="numeric" maxlength="1" aria-label="Digit 6">
+        </div>
+        <p class="error" id="otpError" role="alert"></p>
+        <button class="btn" type="submit">Verify code</button>
+        <div class="row">
+          <button type="button" class="link" id="backBtn">Change email</button>
+          <span id="timer" class="muted"></span>
+          <button type="button" class="link" id="resendBtn" disabled>Resend code</button>
+        </div>
+      </form>
+
+      <!-- profile (new users) -->
+      <form id="profileStep" class="step" novalidate>
+        <h2>Create your account</h2>
+        <p class="sub">You’ll get a 10-digit account code and ₦50,000.00 of simulated funds.</p>
+        <label for="fullName">Full name</label>
+        <input class="field" id="fullName" maxlength="40" placeholder="Alicia Johnson" autocomplete="name">
+        <label class="gap" for="pin1">Choose a 4-digit transaction PIN</label>
+        <input class="field" id="pin1" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="new-password">
+        <label class="gap" for="pin2">Confirm PIN</label>
+        <input class="field" id="pin2" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="new-password">
+        <p class="error" id="profileError" role="alert"></p>
+        <button class="btn" type="submit">Create account</button>
+      </form>
+    </div>
+    <p class="foot">Simulation only – no real money, not a real bank.</p>
+  </section>
+</main>
+
+<!-- ================= APP ================= -->
+<div id="app" class="hidden">
+
+  <!-- HOME -->
+  <section class="view active" id="v-home">
+    <div class="top">
+      <div class="top-row">
+        <div class="who">
+          <div class="avatar" id="avatar">A</div>
+          <div><small>Welcome back</small><b id="hiName">–</b></div>
+        </div>
+        <span class="sim-tag">SIMULATED</span>
+      </div>
+    </div>
+    <div class="bal">
+      <div class="bal-head"><span>Available balance</span><button class="eye" id="eyeBtn" aria-label="Toggle balance visibility"><span data-icon="eye"></span></button></div>
+      <div class="bal-amt num" id="balAmt">₦0.00</div>
+      <div class="bal-foot"><span>Account code &nbsp;<b id="acctShow">0000000000</b></span><button class="copy" id="copyAcct">Copy</button></div>
+    </div>
+    <div class="actions">
+      <button class="act" data-go="send"><i><span data-icon="arrow-up-right"></span></i>Transfer</button>
+      <button class="act" id="addBtn"><i><span data-icon="plus"></span></i>Add money</button>
+      <button class="act" id="recvBtn"><i><span data-icon="arrow-down-left"></span></i>Receive</button>
+      <button class="act" data-go="history"><i><span data-icon="list"></span></i>History</button>
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>Recent transactions</h3><button class="link" data-go="history">See all</button></div>
+      <div class="list" id="recentList"></div>
+    </div>
+    <p class="note-sim">All balances and receipts in Alicia Pay are simulated. Nothing here is real money.</p>
+  </section>
+
+  <!-- SEND -->
+  <section class="view" id="v-send">
+    <h2 class="page-title">Transfer to Alicia Pay</h2>
+    <form class="card-w" id="sendForm" novalidate>
+      <label for="toAcct">Recipient account code</label>
+      <input class="field num" id="toAcct" inputmode="numeric" maxlength="10" placeholder="10-digit code" autocomplete="off">
+      <div class="lookup idle" id="lookup">Enter a 10-digit account code</div>
+
+      <label class="gap" for="amount">Amount</label>
+      <div class="amt-wrap"><span>₦</span><input class="field amt-input" id="amount" inputmode="decimal" placeholder="0.00" autocomplete="off"></div>
+      <div class="chips" id="chips"><button type="button" data-v="1000">+1,000</button><button type="button" data-v="5000">+5,000</button><button type="button" data-v="10000">+10,000</button></div>
+
+      <label class="gap" for="note">Note (optional)</label>
+      <input class="field" id="note" maxlength="60" placeholder="What’s it for?" autocomplete="off">
+      <p class="error" id="sendError" role="alert"></p>
+      <button class="btn mt" type="submit">Continue</button>
+    </form>
+  </section>
+
+  <!-- HISTORY -->
+  <section class="view" id="v-history">
+    <h2 class="page-title">Transaction history</h2>
+    <div class="section"><div class="list" id="histList"></div></div>
+  </section>
+
+  <!-- ME -->
+  <section class="view" id="v-me">
+    <h2 class="page-title">My account</h2>
+    <div class="card-w">
+      <div class="me-row"><span>Name</span><b id="meName"></b></div>
+      <div class="me-row"><span>Email</span><b id="meEmail"></b></div>
+      <div class="me-row"><span>Account code</span><b class="num" id="meAcct"></b></div>
+      <div class="me-row"><span>Member since</span><b id="meSince"></b></div>
+    </div>
+    <div class="card-w">
+      <button class="btn ghost" id="meCopy">Copy account code</button>
+      <button class="btn mt" id="logoutBtn">Sign out</button>
+    </div>
+    <p class="note-sim">School project – Alicia Pay is a simulation. Accounts and balances are stored on the server, so you can send to anyone with an Alicia Pay account code.</p>
+  </section>
+
+  <nav class="nav" aria-label="Main">
+    <button data-go="home" class="on"><span><span data-icon="home"></span></span>Home</button>
+    <button data-go="history"><span><span data-icon="receipt"></span></span>History</button>
+    <button data-go="send"><span><span data-icon="send"></span></span>Transfer</button>
+    <button data-go="me"><span><span data-icon="user"></span></span>Me</button>
+  </nav>
+</div>
+
+<!-- ================= SHEETS ================= -->
+<div class="scrim" id="confirmScrim">
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Confirm transfer">
+    <h3>Confirm transfer</h3>
+    <p class="sub">Simulated funds – check the details.</p>
+    <div class="sum" id="confirmSum"></div>
+    <label style="text-align:center">Enter your 4-digit PIN</label>
+    <div class="pin" id="pinBoxes">
+      <input type="password" inputmode="numeric" maxlength="1" aria-label="PIN digit 1">
+      <input type="password" inputmode="numeric" maxlength="1" aria-label="PIN digit 2">
+      <input type="password" inputmode="numeric" maxlength="1" aria-label="PIN digit 3">
+      <input type="password" inputmode="numeric" maxlength="1" aria-label="PIN digit 4">
+    </div>
+    <p class="error" id="pinError" role="alert" style="text-align:center"></p>
+    <div class="two">
+      <button class="btn ghost" id="confirmCancel" type="button">Cancel</button>
+      <button class="btn" id="confirmGo" type="button">Send</button>
+    </div>
+  </div>
+</div>
+
+<div class="scrim" id="addScrim">
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Add simulated money">
+    <h3>Add simulated money</h3>
+    <p class="sub">Top up with pretend funds (max ₦1,000,000 per top-up).</p>
+    <div class="amt-wrap"><span>₦</span><input class="field amt-input" id="addAmt" inputmode="decimal" placeholder="0.00"></div>
+    <div class="chips" id="addChips"><button type="button" data-v="10000">10,000</button><button type="button" data-v="50000">50,000</button><button type="button" data-v="100000">100,000</button></div>
+    <p class="error" id="addError" role="alert"></p>
+    <div class="two">
+      <button class="btn ghost" id="addCancel" type="button">Cancel</button>
+      <button class="btn" id="addGo" type="button">Add funds</button>
+    </div>
+  </div>
+</div>
+
+<div class="scrim" id="recvScrim">
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Receive money">
+    <h3>Receive money</h3>
+    <p class="sub">Share this 10-digit code with another Alicia Pay user.</p>
+    <div class="sum" style="text-align:center;padding:22px 14px">
+      <div class="muted" style="font-size:.8rem">Account code</div>
+      <div class="num" id="recvAcct" style="font-size:1.9rem;letter-spacing:.12em;margin:6px 0;color:var(--blue-d)"></div>
+      <div id="recvName" style="font-weight:700"></div>
+    </div>
+    <div class="two">
+      <button class="btn ghost" id="recvClose" type="button">Close</button>
+      <button class="btn" id="recvCopy" type="button">Copy code</button>
+    </div>
+  </div>
+</div>
+
+<div class="scrim" id="rcptScrim">
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Transaction receipt">
+    <div class="success hidden" id="rcptSuccess"><div class="tick"><span data-icon="check"></span></div><h3>Transfer successful</h3><p class="sub" style="margin-bottom:12px">Simulated funds were moved instantly.</p></div>
+    <img class="rcpt-img" id="rcptImg" alt="Simulated transaction receipt">
+    <div class="two">
+      <button class="btn ghost" id="rcptClose" type="button">Done</button>
+      <button class="btn" id="rcptDl" type="button">Download</button>
+    </div>
+  </div>
+</div>
+
+<aside class="toast" id="toast" role="status" aria-live="polite">
+  <strong id="toastTitle">Demo inbox</strong>
+  <span id="toastMsg"></span>
+</aside>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
