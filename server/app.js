@@ -3,9 +3,9 @@ import { db, ready } from "./db.js";
 import { emailConfigured, sendOtpEmail } from "./email.js";
 
 // ---------- constants ----------
-const START_BALANCE = 5_000_000;      // ₦50,000.00 in kobo
-const MAX_TOPUP = 100_000_000;        // ₦1,000,000.00
-const MAX_TRANSFER = 100_000_000;
+const START_BALANCE = 100_000;        // $1,000.00 in cents
+const MAX_TOPUP = 1_000_000;          // $10,000.00
+const MAX_TRANSFER = 1_000_000;        // $10,000.00
 const OTP_TTL = 5 * 60_000, OTP_RESEND = 30_000, OTP_TRIES = 3;
 const SIGNUP_TTL = 15 * 60_000;
 const SESSION_TTL = 30 * 24 * 3600_000;
@@ -63,9 +63,9 @@ async function authUser(req) {
   return r.rows[0];
 }
 const cleanNote = (n) => (typeof n === "string" ? n.replace(/\s+/g, " ").trim().slice(0, 60) : "");
-const kobo = (v, min, max, label) => {
-  if (!Number.isInteger(v) || v < min) throw new HttpError(400, `Enter an amount of at least ₦${min / 100}.00.`);
-  if (v > max) throw new HttpError(400, `${label} is ₦${(max / 100).toLocaleString("en-NG")}.00.`);
+const cents = (v, min, max, label) => {
+  if (!Number.isInteger(v) || v < min) throw new HttpError(400, `Enter an amount of at least $${(min / 100).toFixed(2)}.`);
+  if (v > max) throw new HttpError(400, `${label} is $${(max / 100).toLocaleString("en-US", { minimumFractionDigits: 2 })}.`);
   return v;
 };
 
@@ -185,7 +185,7 @@ const routes = {
   "POST /topup": async (req, res) => {
     const u = await authUser(req);
     const { amount } = await readBody(req);
-    const amt = kobo(amount, 100, MAX_TOPUP, "Maximum top-up");
+    const amt = cents(amount, 100, MAX_TOPUP, "Maximum top-up");
     const t = await db().transaction("write"), tx = { id: newRef(), type: "topup", from_acct: "SYSTEM", from_name: "Simulated funding", to_acct: u.acct, to_name: u.name, amount: amt, note: "Top-up", ts: Date.now() };
     try {
       await t.execute({ sql: "UPDATE users SET balance = balance + ? WHERE id = ?", args: [amt, u.id] });
@@ -201,7 +201,7 @@ const routes = {
     const to = String(b.to || ""), note = cleanNote(b.note), pin = String(b.pin || "");
     if (!/^\d{10}$/.test(to)) throw new HttpError(400, "Account code must be 10 digits.");
     if (to === u.acct) throw new HttpError(400, "You can’t send money to yourself.");
-    const amt = kobo(b.amount, 100, MAX_TRANSFER, "Maximum transfer");
+    const amt = cents(b.amount, 100, MAX_TRANSFER, "Maximum transfer");
     if (!/^\d{4}$/.test(pin)) throw new HttpError(400, "Enter your 4-digit PIN.");
 
     // PIN check with lockout

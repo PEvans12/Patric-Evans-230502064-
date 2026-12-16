@@ -1,4 +1,3 @@
-import "./style.css";
 import { icon, hydrate } from "./icons.js";
 hydrate();
 
@@ -25,7 +24,7 @@ async function api(path, { method = "GET", body } = {}) {
 }
 
 // ---------------- helpers ----------------
-const naira = (kobo) => "₦" + (kobo / 100).toLocaleString("en-NG", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const usd = (cents) => "$" + (cents / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const validEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 const fmtDate = (ts) => new Date(ts).toLocaleString("en-GB", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit" });
 const fmtShort = (ts) => new Date(ts).toLocaleString("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
@@ -179,12 +178,12 @@ function txRow(t) {
   const { incoming, title } = txView(t);
   return `<button class="tx" data-id="${esc(t.id)}"><span class="ico ${incoming ? "in" : "out"}">${icon(incoming ? "arrow-down-left" : "arrow-up-right")}</span>
     <span class="mid"><b>${esc(title)}</b><small>${fmtShort(t.ts)}</small></span>
-    <span class="amt ${incoming ? "in" : ""}">${incoming ? "+" : "−"}${naira(t.amount)}</span></button>`;
+    <span class="amt ${incoming ? "in" : ""}">${incoming ? "+" : "−"}${usd(t.amount)}</span></button>`;
 }
 function render() {
   if (!me) return;
   $("hiName").textContent = me.name; $("avatar").textContent = initials(me.name);
-  $("balAmt").textContent = hideBal ? "₦ ••••••" : naira(me.balance);
+  $("balAmt").textContent = hideBal ? "$ ••••••" : usd(me.balance);
   $("acctShow").textContent = me.acct;
   $("meName").textContent = me.name; $("meEmail").textContent = me.email; $("meAcct").textContent = me.acct;
   $("meSince").textContent = new Date(me.created).toLocaleDateString("en-GB", { day: "2-digit", month: "long", year: "numeric" });
@@ -213,8 +212,8 @@ $("addCancel").addEventListener("click", () => close("addScrim"));
 $("addChips").addEventListener("click", (e) => { const v = e.target.dataset.v; if (v) $("addAmt").value = v; });
 $("addGo").addEventListener("click", async () => {
   const amt = parseAmount($("addAmt").value), err = $("addError");
-  if (!(amt >= 100)) { err.textContent = "Enter at least ₦1.00."; return; }
-  if (amt > 100000000) { err.textContent = "Maximum top-up is ₦1,000,000.00."; return; }
+  if (!(amt >= 100)) { err.textContent = "Enter at least $1.00."; return; }
+  if (amt > 1000000) { err.textContent = "Maximum top-up is $10,000.00."; return; }
   const btn = $("addGo"); btn.disabled = true;
   try {
     const d = await api("/topup", { method: "POST", body: { amount: amt } });
@@ -247,12 +246,12 @@ $("sendForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   const err = $("sendError"), acct = $("toAcct").value, amt = parseAmount($("amount").value);
   if (!/^\d{10}$/.test(acct)) { err.textContent = "Account code must be 10 digits."; return; }
-  if (!(amt >= 100)) { err.textContent = "Enter an amount of at least ₦1.00."; return; }
-  if (amt > me.balance) { err.textContent = "Insufficient balance. Available: " + naira(me.balance); return; }
+  if (!(amt >= 100)) { err.textContent = "Enter an amount of at least $1.00."; return; }
+  if (amt > me.balance) { err.textContent = "Insufficient balance. Available: " + usd(me.balance); return; }
   let to; try { to = await lookupAcct(acct); } catch (ex) { err.textContent = ex.message; return; }
   err.textContent = "";
   pending = { acct, amt, note: $("note").value.trim() };
-  $("confirmSum").innerHTML = [["Amount", naira(amt)], ["To", to.name], ["Account code", to.acct], ["Note", pending.note || "—"], ["Fee", "₦0.00"]]
+  $("confirmSum").innerHTML = [["Amount", usd(amt)], ["To", to.name], ["Account code", to.acct], ["Note", pending.note || "—"], ["Fee", "$0.00"]]
     .map(([k, v]) => `<div class="me-row"><span>${k}</span><b>${esc(v)}</b></div>`).join("");
   pinBoxes.forEach((b) => (b.value = "")); $("pinError").textContent = "";
   open("confirmScrim"); pinBoxes[0].focus();
@@ -318,7 +317,7 @@ function drawReceipt(t) {
   g.fillStyle = "#7a5b00"; g.font = `800 19px ${SANS}`; g.textAlign = "center";
   g.fillText("SIMULATED · NOT REAL MONEY · NOT PROOF OF PAYMENT", W / 2, 204); g.textAlign = "left";
   // amount
-  g.fillStyle = INK; g.textAlign = "center"; g.font = `700 54px ${HEAD}`; g.fillText(naira(t.amount), W / 2, 305);
+  g.fillStyle = INK; g.textAlign = "center"; g.font = `700 54px ${HEAD}`; g.fillText(usd(t.amount), W / 2, 305);
   g.fillStyle = "#12a150"; g.font = `800 20px ${SANS}`;
   const sTxt = "SUCCESSFUL (SIMULATED)", sW = g.measureText(sTxt).width, sX = W / 2 + 14;
   g.fillText(sTxt, sX, 345);

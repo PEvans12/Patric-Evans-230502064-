@@ -7,6 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231f4fff'/%3E%3Ctext x='32' y='45' font-size='36' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
 
@@ -35,16 +37,16 @@
           <button class="l-btn l-solid l-lg" data-auth="signup">Create free account</button>
           <a class="l-btn l-ghost l-lg" href="#how">See how it works</a>
         </div>
-        <ul class="l-ticks"><li>₦50,000 simulated welcome balance</li><li>No real money, no card details</li></ul>
+        <ul class="l-ticks"><li>$1,000 simulated welcome balance</li><li>No real money, no card details</li></ul>
       </div>
       <div class="l-phone-wrap" aria-hidden="true">
         <div class="l-phone">
           <div class="l-ph-top"><div class="l-ph-av">A</div><div><small>Welcome back</small><b>Alicia Johnson</b></div></div>
-          <div class="l-ph-bal"><small>Available balance</small><b>₦48,250.00</b><div class="l-ph-code">Account code <strong>2048773190</strong></div></div>
+          <div class="l-ph-bal"><small>Available balance</small><b>$842.50</b><div class="l-ph-code">Account code <strong>2048773190</strong></div></div>
           <div class="l-ph-acts"><span><i><span data-icon="arrow-up-right"></span></i>Transfer</span><span><i><span data-icon="plus"></span></i>Add</span><span><i><span data-icon="arrow-down-left"></span></i>Receive</span><span><i><span data-icon="list"></span></i>History</span></div>
           <div class="l-ph-list">
-            <div><span class="o"><span data-icon="arrow-up-right"></span></span><b>To Daniel Okoye</b><em>−₦1,750.00</em></div>
-            <div><span class="i"><span data-icon="arrow-down-left"></span></span><b>From Grace A.</b><em class="g">+₦5,000.00</em></div>
+            <div><span class="o"><span data-icon="arrow-up-right"></span></span><b>To Daniel Brooks</b><em>−$17.50</em></div>
+            <div><span class="i"><span data-icon="arrow-down-left"></span></span><b>From Grace Miller</b><em class="g">+$50.00</em></div>
           </div>
         </div>
         <div class="l-float l-f1"><span data-icon="check"></span> Transfer successful</div>
@@ -73,7 +75,7 @@
       <h2>Up and running in three steps</h2>
       <div class="l-steps">
         <div><b>1</b><h3>Sign in with email</h3><p>Enter your email and the 6-digit code we send. No password to remember.</p></div>
-        <div><b>2</b><h3>Get your account code</h3><p>Choose a PIN and receive your own 10-digit code plus ₦50,000.00 of simulated funds.</p></div>
+        <div><b>2</b><h3>Get your account code</h3><p>Choose a PIN and receive your own 10-digit code plus $1,000.00 of simulated funds.</p></div>
         <div><b>3</b><h3>Send and receive</h3><p>Enter a code, confirm with your PIN, and grab a watermarked receipt.</p></div>
       </div>
     </div>
@@ -109,7 +111,7 @@
     <button class="logo logo-btn" type="button" id="toLanding" aria-label="Back to home"><span class="logo-mark">A</span> Alicia Pay</button>
     <div class="brand-copy">
       <h1>Send money with just a 10-digit code.</h1>
-      <p>A fully simulated fintech playground. Every naira here is pretend, so you can send, receive and explore with zero risk.</p>
+      <p>A fully simulated fintech playground. Every dollar here is pretend, so you can send, receive and explore with zero risk.</p>
     </div>
     <div class="card" aria-hidden="true">
       <div class="card-top"><span class="chip"></span><span>Alicia Pay</span></div>
@@ -154,7 +156,7 @@
       <!-- profile (new users) -->
       <form id="profileStep" class="step" novalidate>
         <h2>Create your account</h2>
-        <p class="sub">You’ll get a 10-digit account code and ₦50,000.00 of simulated funds.</p>
+        <p class="sub">You’ll get a 10-digit account code and $1,000.00 of simulated funds.</p>
         <label for="fullName">Full name</label>
         <input class="field" id="fullName" maxlength="40" placeholder="Alicia Johnson" autocomplete="name">
         <label class="gap" for="pin1">Choose a 4-digit transaction PIN</label>
@@ -185,7 +187,7 @@
     </div>
     <div class="bal">
       <div class="bal-head"><span>Available balance</span><button class="eye" id="eyeBtn" aria-label="Toggle balance visibility"><span data-icon="eye"></span></button></div>
-      <div class="bal-amt num" id="balAmt">₦0.00</div>
+      <div class="bal-amt num" id="balAmt">$0.00</div>
       <div class="bal-foot"><span>Account code &nbsp;<b id="acctShow">0000000000</b></span><button class="copy" id="copyAcct">Copy</button></div>
     </div>
     <div class="actions">
@@ -210,8 +212,8 @@
       <div class="lookup idle" id="lookup">Enter a 10-digit account code</div>
 
       <label class="gap" for="amount">Amount</label>
-      <div class="amt-wrap"><span>₦</span><input class="field amt-input" id="amount" inputmode="decimal" placeholder="0.00" autocomplete="off"></div>
-      <div class="chips" id="chips"><button type="button" data-v="1000">+1,000</button><button type="button" data-v="5000">+5,000</button><button type="button" data-v="10000">+10,000</button></div>
+      <div class="amt-wrap"><span>$</span><input class="field amt-input" id="amount" inputmode="decimal" placeholder="0.00" autocomplete="off"></div>
+      <div class="chips" id="chips"><button type="button" data-v="10">+10</button><button type="button" data-v="50">+50</button><button type="button" data-v="100">+100</button></div>
 
       <label class="gap" for="note">Note (optional)</label>
       <input class="field" id="note" maxlength="60" placeholder="What’s it for?" autocomplete="off">
@@ -274,9 +276,9 @@
 <div class="scrim" id="addScrim">
   <div class="sheet" role="dialog" aria-modal="true" aria-label="Add simulated money">
     <h3>Add simulated money</h3>
-    <p class="sub">Top up with pretend funds (max ₦1,000,000 per top-up).</p>
-    <div class="amt-wrap"><span>₦</span><input class="field amt-input" id="addAmt" inputmode="decimal" placeholder="0.00"></div>
-    <div class="chips" id="addChips"><button type="button" data-v="10000">10,000</button><button type="button" data-v="50000">50,000</button><button type="button" data-v="100000">100,000</button></div>
+    <p class="sub">Top up with pretend funds (max $10,000 per top-up).</p>
+    <div class="amt-wrap"><span>$</span><input class="field amt-input" id="addAmt" inputmode="decimal" placeholder="0.00"></div>
+    <div class="chips" id="addChips"><button type="button" data-v="100">100</button><button type="button" data-v="500">500</button><button type="button" data-v="1000">1,000</button></div>
     <p class="error" id="addError" role="alert"></p>
     <div class="two">
       <button class="btn ghost" id="addCancel" type="button">Cancel</button>
@@ -317,6 +319,6 @@
   <span id="toastMsg"></span>
 </aside>
 
-<script type="module" src="/src/main.js"></script>
+<script type="module" src="/js/main.js"></script>
 </body>
 </html>
